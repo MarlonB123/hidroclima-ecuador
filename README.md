@@ -17,7 +17,13 @@ El proyecto integra las asignaturas de Desarrollo de Proyectos de Sistemas de In
 - API Historical Weather de Open-Meteo
 - Pandas
 - Scikit-learn
+- FastAPI, HTML, CSS y JavaScript
+- AWS: Amazon S3, Amazon EC2 e IAM
 - Git y GitHub
+
+## Avance III: Despliegue en AWS
+
+El modelo final de clasificación del Avance II (SVM con kernel RBF) quedó desplegado en AWS. Está guardado en Amazon S3 y lo usa una aplicación FastAPI con frontend en HTML, CSS y JavaScript que corre en Amazon EC2. La instancia accede al bucket mediante un rol de IAM. El código y las instrucciones están en [`despliegue_aws/`](despliegue_aws/).
 
 ## Autores
 
