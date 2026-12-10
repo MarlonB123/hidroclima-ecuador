@@ -1,32 +1,49 @@
 # HidroClima Ecuador
 
-**Pipeline de Datos para la Predicción de Lluvias en Zonas de Interés Hidroeléctrico**
+**Pipeline de datos para predecir lluvia importante en la cuenca del río Paute (embalse Mazar)**
 
 Proyecto Integrador, Sexto Semestre  
 Ingeniería en Sistemas de la Información, Universidad Internacional del Ecuador (UIDE)
 
 ## Descripción
 
-HidroClima Ecuador es un prototipo académico que obtiene datos meteorológicos históricos desde la API de Open-Meteo para dos zonas de interés hidroeléctrico de la vertiente amazónica del Ecuador: la captación de Coca Codo Sinclair y el embalse Mazar. Los datos se limpian, transforman y almacenan mediante un pipeline ETL en Google Colab, y se utilizan para entrenar y comparar modelos de Machine Learning que predicen la ocurrencia de lluvia al día siguiente. Los resultados se presentan en un dashboard.
+HidroClima Ecuador es un prototipo académico que responde una pregunta diaria: ¿lloverán mañana 6 mm o más en la cuenca del río Paute? Ese umbral es la cantidad a partir de la cual empieza a subir el caudal que llega al embalse Mazar.
+
+El pipeline obtiene datos abiertos de tres fuentes, los limpia, valida e integra en Google Colab, y genera un dataset de 4.011 días (2015 a 2025). Con él se entrenan modelos de clasificación, se validan con datos de 2026 que el modelo no conoció y se comprueban con el caudal real de ingreso a Mazar publicado por CELEC Sur. Los resultados se presentan en un dashboard y en una aplicación web desplegada en AWS.
 
 El proyecto integra las asignaturas de Desarrollo de Proyectos de Sistemas de Información, Tendencias en Tecnologías Emergentes y Modelos de Negocios Digitales, Prácticas y Herramientas de Big Data, Machine Learning y Ciberseguridad.
 
-## Tecnologías
+## Fuentes de datos
 
-- Python y Google Colab
-- API Historical Weather de Open-Meteo
-- Pandas
-- Scikit-learn
-- FastAPI, HTML, CSS y JavaScript
-- AWS: Amazon S3, Amazon EC2 e IAM
-- Git y GitHub
+- Open-Meteo Historical Weather: clima diario ERA5 de 6 puntos de la cuenca.
+- Open-Meteo Flood: caudal diario estimado por GloFAS en Mazar.
+- CELEC Sur: caudal real de ingreso a Mazar en 2025 y 2026.
+- Open-Meteo Forecast: datos de los últimos días para predecir mañana.
 
-## Avance III: Despliegue en AWS
+## Resultados principales
 
-El modelo final de clasificación del Avance II (SVM con kernel RBF) quedó desplegado en AWS. Está guardado en Amazon S3 y lo usa una aplicación FastAPI con frontend en HTML, CSS y JavaScript que corre en Amazon EC2. La instancia accede al bucket mediante un rol de IAM. El código y las instrucciones están en [`despliegue_aws/`](despliegue_aws/).
+- Modelo final: SVM con kernel RBF. Random Forest para el nivel de probabilidad (baja, media o alta).
+- Validación con 334 días de 2026: F1 de 0,612 frente a 0,591 de la persistencia, con 78,2 % de las lluvias importantes anunciadas.
+- Comparación de procesamiento con 24.108 registros: pandas 0,051 s, PySpark 2,682 s y DuckDB 0,018 s, con resultados idénticos.
+
+## Estructura
+
+- `notebooks/`: notebooks de Big Data y Machine Learning, y el notebook final `HidroClima_Proyecto_Final.ipynb`.
+- `data/`: dataset preparado y caudal real de CELEC Sur.
+- `despliegue_aws/`: aplicación FastAPI desplegada en EC2 con modelos en S3.
+- `docs/`: entregables de cada asignatura y diagrama del pipeline.
+
+## Cómo ejecutar
+
+1. Abrir `notebooks/HidroClima_Proyecto_Final.ipynb` en Google Colab.
+2. Ejecutar todas las celdas. Las librerías y sus versiones están en `requirements.txt`.
+
+## Trabajo en equipo
+
+Cada cambio se integra mediante Pull Request revisado por otro integrante. La planificación se lleva en Trello: https://trello.com/b/qpNd0I8z
 
 ## Autores
 
-- Zayo Vieria: Product Owner
-- Marlon Benavides: Scrum Master
 - Martin Andrade: Equipo de Desarrollo
+- Marlon Benavides: Scrum Master
+- Zayo Vieira: Product Owner
