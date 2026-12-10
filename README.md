@@ -24,7 +24,7 @@ El proyecto integra las asignaturas de Desarrollo de Proyectos de Sistemas de In
 
 - Modelo final: SVM con kernel RBF. Random Forest para el nivel de probabilidad (baja, media o alta).
 - Validación con 334 días de 2026: F1 de 0,612 frente a 0,591 de la persistencia, con 78,2 % de las lluvias importantes anunciadas.
-- Comparación de procesamiento con 24.108 registros: pandas 0,051 s, PySpark 2,682 s y DuckDB 0,018 s, con resultados idénticos.
+- Comparación de procesamiento con 24.108 registros: pandas 0,055 s, PySpark 4,485 s y DuckDB 0,026 s, con resultados idénticos.
 
 ## Estructura
 
