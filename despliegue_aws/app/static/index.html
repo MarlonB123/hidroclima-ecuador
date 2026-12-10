@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HidroClima Ecuador · Predicción de lluvia en la cuenca del Paute</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <p class="etiqueta">Proyecto Integrador · Avance III · UIDE</p>
+      <h1>HidroClima Ecuador</h1>
+      <p class="subtitulo">¿Lloverán mañana <strong>6 mm o más</strong> en la cuenca del río Paute, que alimenta el embalse Mazar?</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="intro">
+      <p>Cerca del 70 % de la electricidad de Ecuador viene de hidroeléctricas, y en la sequía de 2024 Mazar llegó a quedarse sin generar.
+        Esta aplicación usa un modelo de Machine Learning entrenado con 11 años de datos diarios (2015–2025) para anticipar si mañana habrá
+        una lluvia importante en la cuenca. Desde 6 mm, el caudal que llega a Mazar sube en al menos la mitad de los días.</p>
+      <div class="datos-clave">
+        <div><span class="cifra">6</span><span>puntos de la cuenca<br>(Cajas, Chiquintad, Cuenca, Azogues, Gualaceo, Mazar)</span></div>
+        <div><span class="cifra">13</span><span>variables del día de hoy<br>que recibe el modelo</span></div>
+        <div><span class="cifra" id="f1">0,66</span><span>F1 en prueba 2023–2025<br>(SVM con kernel RBF)</span></div>
+      </div>
+    </section>
+
+    <div class="rejilla">
+      <form id="formulario" class="tarjeta" novalidate>
+        <div class="tarjeta-titulo">
+          <h2>Datos de hoy en la cuenca</h2>
+          <div class="ejemplos">
+            <button type="button" class="boton-sec" id="dia-real">Cargar un día real al azar</button>
+          </div>
+        </div>
+        <p class="nota">Valores promedio de los 6 puntos de la cuenca para el día actual. El modelo predice lo que pasará mañana.
+          Puedes escribir tus propios valores o cargar un día real de 2023–2025, periodo que el modelo no vio al entrenarse.</p>
+        <p class="nota" id="nota-ejemplo" hidden></p>
+        <div id="grupos"></div>
+        <button type="submit" class="boton" id="enviar">Predecir lluvia de mañana</button>
+      </form>
+
+      <section class="tarjeta resultado" id="resultado" aria-live="polite">
+        <h2>Predicción</h2>
+        <div id="vacio" class="vacio">Ingresa los datos o carga un día de ejemplo y presiona <em>Predecir</em>.</div>
+        <div id="salida" hidden>
+          <div class="veredicto" id="veredicto">
+            <span class="icono" id="icono"></span>
+            <div>
+              <p class="veredicto-titulo" id="veredicto-titulo"></p>
+              <p class="veredicto-texto" id="veredicto-texto"></p>
+            </div>
+          </div>
+          <dl class="detalle">
+            <div><dt>Puntaje de la SVM</dt><dd id="puntaje"></dd></div>
+            <div><dt>Umbral de decisión</dt><dd id="umbral"></dd></div>
+            <div><dt>Probabilidad (Random Forest)</dt><dd id="prob"></dd></div>
+          </dl>
+          <p class="nota">Si el puntaje de la SVM es mayor o igual al umbral, el modelo predice lluvia importante.
+            La probabilidad del Random Forest, el segundo modelo del proyecto, se muestra como nivel bajo, medio o alto.</p>
+          <p class="aviso" id="aviso" hidden></p>
+          <div class="real" id="real" hidden></div>
+          <details class="api">
+            <summary>Ver la comunicación con la API (FastAPI)</summary>
+            <p class="nota"><code>POST /api/predecir</code></p>
+            <h3>Datos enviados</h3>
+            <pre id="enviado"></pre>
+            <h3>Respuesta recibida</h3>
+            <pre id="recibido"></pre>
+          </details>
+        </div>
+        <p class="error" id="error" hidden></p>
+      </section>
+    </div>
+
+    <section class="limites">
+      <h2>Limitaciones</h2>
+      <p>Es un prototipo académico: no emite alertas oficiales ni predice la generación eléctrica. Los datos climáticos vienen del reanálisis
+        ERA5 y el caudal del modelo GloFAS (Open-Meteo). El modelo detecta cerca del 79 % de los días con lluvia importante, pero
+        aproximadamente 4 de cada 10 avisos son falsas alarmas.</p>
+      <p class="pie" id="origen"></p>
+    </section>
+  </main>
+
+  <footer class="contenedor pie">Zayo Vieira · Marlon Benavides · Martin Andrade · Backend FastAPI en Amazon EC2 · Modelo almacenado en Amazon S3</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
