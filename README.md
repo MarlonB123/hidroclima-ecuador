@@ -55,6 +55,6 @@ Gestión del proyecto: [tablero de Trello](https://trello.com/b/qpNd0I8z)
 
 ## Autores
 
-- Zayo Vieira: Product Owner y desarrollo
+- Zayo Vieira: Product Owner
 - Marlon Benavides: Scrum Master y desarrollo
 - Martin Andrade: Equipo de Desarrollo
