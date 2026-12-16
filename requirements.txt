@@ -1,1 +1,11 @@
 pandas
+numpy
+requests
+matplotlib
+seaborn
+scikit-learn
+pyspark
+duckdb
+plotly
+kaleido==0.2.1
+pip-audit
